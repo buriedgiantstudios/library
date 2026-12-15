@@ -24,8 +24,11 @@
             @for(entry of faq; track $index) {
             <ion-item-group>
               <ion-item-divider>
-                <ion-label [id]="entry.card | cardid">
-                  <span [innerHTML]="'$link:' + entry.card + '$' | faq:productId():entry.cardDisplay"></span>
+                <ion-label>
+                  @for(card of entry.cards; track card; let last = $last) {
+                  <span [id]="card | cardid" [innerHTML]="'$link:' + card + '$' | faq:productId():entry.cardDisplay"></span>
+                  @if(!last) {, }
+                  }
                 </ion-label>
               </ion-item-divider>
 
@@ -50,7 +53,9 @@
             <ion-item-group>
               <ion-item-divider>
                 <ion-label>
-                  {{ entry.card | cardname }}
+                  @for(card of entry.cards; track card; let last = $last) {
+                  {{ card | cardname }}@if(!last) {, }
+                  }
                 </ion-label>
               </ion-item-divider>
 

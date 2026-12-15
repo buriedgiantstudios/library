@@ -4,7 +4,7 @@ export interface ICardFAQEntry {
 }
 
 export interface ICardFAQ {
-  card: string;
+  cards: string[];
   cardDisplay?: string;
   faq: ICardFAQEntry[];
 }

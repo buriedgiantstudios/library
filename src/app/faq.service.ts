@@ -65,14 +65,17 @@ export class FAQService {
       Object.keys(faqData[productId]).forEach((locale) => {
         baseFAQs[productId][locale] = sortBy(
           faqData[productId][locale],
-          (cardFAQ) => cardFAQ.cardDisplay || cardFAQ.card,
+          (cardFAQ) =>
+            cardFAQ.cardDisplay || cardFAQ.cards.join(', '),
         );
 
         faqData[productId][locale].forEach((cardFAQ) => {
           faqByProductLocaleCard[productId] ??= {};
           faqByProductLocaleCard[productId][locale] ??= {};
-          faqByProductLocaleCard[productId][locale][cardFAQ.card] ??=
-            cardFAQ.faq;
+          cardFAQ.cards.forEach((card) => {
+            faqByProductLocaleCard[productId][locale][card] ??=
+              cardFAQ.faq;
+          });
         });
       });
     });
